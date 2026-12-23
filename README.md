@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/before-after-dark.svg">
-  <img src="assets/before-after-light.svg" width="100%" alt="Four GitHub profiles changing from before to after: Abdelali, Inés, Salma and Seun">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/before-after-dark.svg">
+  <img src="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/before-after-light.svg" width="100%" alt="Four GitHub profiles changing from before to after: Abdelali, Inés, Salma and Seun">
 </picture>
 
 # GitHub Profile Studio
@@ -32,8 +32,8 @@ You choose which of these you want.
 
 <a href="docs/examples.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/abdelali-dark.webp">
-  <img src="assets/abdelali-light.webp" width="100%" alt="Before and after. Abdelali: from a page of badges and a stats card to an animated name, a headline, a large AliOS product shot and two framed projects">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/abdelali-dark.webp">
+  <img src="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/abdelali-light.webp" width="100%" alt="Before and after. Abdelali: from a page of badges and a stats card to an animated name, a headline, a large AliOS product shot and two framed projects">
 </picture>
 </a>
 
@@ -50,8 +50,8 @@ This one is live: **[see it on GitHub](https://github.com/abdelali-01)**. It was
 
 <a href="docs/examples.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ines-dark.webp">
-  <img src="assets/ines-light.webp" width="100%" alt="Before and after. Inés: from an empty profile to a departure board, a headline, bus-eta shown on two phones, and her next stop">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/ines-dark.webp">
+  <img src="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/ines-light.webp" width="100%" alt="Before and after. Inés: from an empty profile to a departure board, a headline, bus-eta shown on two phones, and her next stop">
 </picture>
 </a>
 
@@ -62,8 +62,8 @@ This one is live: **[see it on GitHub](https://github.com/abdelali-01)**. It was
 
 <a href="docs/examples.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/salma-dark.webp">
-  <img src="assets/salma-light.webp" width="100%" alt="Before and after. Salma: from a greeting and a stats card to her Arabic and Latin name, a product shot of tinta and two framed projects">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/salma-dark.webp">
+  <img src="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/salma-light.webp" width="100%" alt="Before and after. Salma: from a greeting and a stats card to her Arabic and Latin name, a product shot of tinta and two framed projects">
 </picture>
 </a>
 
@@ -74,8 +74,8 @@ This one is live: **[see it on GitHub](https://github.com/abdelali-01)**. It was
 
 <a href="docs/examples.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/seun-dark.webp">
-  <img src="assets/seun-light.webp" width="100%" alt="Before and after. Seun: from a greeting and badges to his name set on the tones of its accents, a ledger next to the code it refuses, and two framed projects">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/seun-dark.webp">
+  <img src="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/seun-light.webp" width="100%" alt="Before and after. Seun: from a greeting and badges to his name set on the tones of its accents, a ledger next to the code it refuses, and two framed projects">
 </picture>
 </a>
 
@@ -86,8 +86,8 @@ This one is live: **[see it on GitHub](https://github.com/abdelali-01)**. It was
 
 <a href="docs/examples.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-ledgerline-dark.webp">
-  <img src="assets/project-ledgerline-light.webp" width="100%" alt="Before and after of the README of ledgerline: from three lines to a product shot, install, a working example and its limits">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/project-ledgerline-dark.webp">
+  <img src="https://raw.githubusercontent.com/abdelali-01/github-profile-studio/media/assets/project-ledgerline-light.webp" width="100%" alt="Before and after of the README of ledgerline: from three lines to a product shot, install, a working example and its limits">
 </picture>
 </a>
 
