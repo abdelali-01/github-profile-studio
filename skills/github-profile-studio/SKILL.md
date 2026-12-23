@@ -5,9 +5,19 @@ description: Use when someone wants their GitHub profile, profile README, or Git
 
 # GitHub Profile Studio
 
-Give one person a GitHub presence nobody else could have: a signature drawn from their own work, a short page that shows what they made, and settings that tell the same story.
+Rebuild someone's whole GitHub profile, so a visitor understands in seconds who they are and what they make. The header is one part of it. All of this can change:
 
-The person chooses the direction. Your taste gets three tries, theirs decides.
+- **Profile page:** a headline, clear links and a designed layout, in dark, light and phone versions
+- **Projects:** large product shots from their real screens or output, what each one does, and their part in it
+- **Name:** an animated signature drawn from their own story
+- **Bio, links and pins:** what they do, for whom, with their best work first
+- **Repo descriptions and topics:** one clear line each, and words people search for
+- **Project READMEs:** rewritten after running the code
+- **Contribution graph:** optional, spells their name and updates itself every day
+
+Everything on the page is true and comes from their code, their public data or their answers. The person chooses the direction, and nothing is published without their yes.
+
+See four profiles before and after: https://github.com/abdelali-01/github-profile-studio
 
 ## The path
 
