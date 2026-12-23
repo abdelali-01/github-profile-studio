@@ -1,65 +1,99 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="The words YOUR NAME redrawn in four completely different ways">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/before-after-dark.svg">
+  <img src="assets/before-after-light.svg" width="100%" alt="Four GitHub profiles changing from before to after: Abdelali, Inés, Salma and Seun">
 </picture>
 
 # GitHub Profile Studio
 
-**A skill that gives your GitHub profile a signature nobody else could have.** It looks at what you really build, asks you a few sharp questions, and draws three animated ideas from your own story. You pick one, and it builds the page around it.
+**A skill for your AI agent that rebuilds your whole GitHub, not just the header.** It studies your code, asks you who you are and who you want to reach, then designs the page, shows your projects like products, and rewrites everything around them.
 
 ```bash
 npx skills add abdelali-01/github-profile-studio
 ```
 
-Then tell your agent:
-
 > Make my GitHub profile look premium. My username is ...
 
-[Examples](#what-comes-out) · [How it works](#how-it-works) · [Install](#install) · [Questions](#questions) · [All ideas, drawn](docs/examples.md) · [Under the hood](docs/how-it-works.md)
+## What it changes
 
-## What comes out
+| | Before | After |
+|---|---|---|
+| **Profile page** | Greeting, badges, stats cards | A designed page: headline, links, projects, dark and light |
+| **Your name** | Plain text | An animated signature drawn from your own story |
+| **Projects** | A list of links | Product shots, what each one does, and your part in it |
+| **Bio and links** | "Always learning!" | What you do, for whom, and what you are looking for |
+| **Pinned repos** | Forks and dotfiles | Your best work, in the right order |
+| **Repo descriptions and topics** | Empty | One clear line, and topics people search for |
+| **Project READMEs** | "final project" | What it is, how to run it, tested by running it |
+| **Contribution graph** | Green squares | Spells your name and updates every day, if you want it |
 
-No templates and no style menu. The idea and the name are the same drawing, so it only works for one person.
+You choose which of these you want.
 
-### Abdelali, AI and software builder
+## Real profile: Abdelali
 
-<a href="https://github.com/abdelali-01">
+<a href="docs/examples.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/abdelali-dark.svg">
-  <img src="assets/abdelali-light.svg" width="100%" alt="Abdelali, with a branch line running through the letters: AliOS, Showroom213 and Nutio">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/abdelali-dark.webp">
+  <img src="assets/abdelali-light.webp" width="100%" alt="Before and after. Abdelali: from a page of badges and a stats card to an animated name, a headline, a large AliOS product shot and two framed projects">
 </picture>
 </a>
 
-Products grow out of his name as branches of one Git line. This is a real, live profile, and the one this skill grew out of: it was made first, and the way it was made became the skill. [See the whole page](https://github.com/abdelali-01).
+This one is live: **[see it on GitHub](https://github.com/abdelali-01)**. It was made first, and the way it was made became this skill.
 
-### Seun, backend engineer
+**Bio before:** Full-Stack Web Developer. Passionate about scalable systems, clean architecture, and backend engineering. Currently preparing for a Software Engineer career.<br>
+**Bio after:** AI & software builder. I made AliOS, the open-source workspace for freelancers.
 
+## Three more, for very different people
+
+*Inés, Salma and Seun are made up, and so are their products. Their pages are samples, designed with the skill's drawing tools and page rules. All pages here are redrawn from their files, they are not GitHub screenshots. Click one to see it whole.*
+
+### Inés, a student with almost nothing on GitHub
+
+<a href="docs/examples.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/seun-tone-dark.svg">
-  <img src="assets/seun-tone-light.svg" width="100%" alt="Seun Adébáyọ̀, each syllable set on the high, middle or low line its accent writes">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ines-dark.webp">
+  <img src="assets/ines-light.webp" width="100%" alt="Before and after. Inés: from an empty profile to a departure board, a headline, bus-eta shown on two phones, and her next stop">
 </picture>
+</a>
 
-In Yoruba, accents are pitch. Each syllable rises or falls to the line its accent writes, and the same three lines become debit, zero and credit further down the page.
+**Pins:** none → bus-eta, algorithms-2025<br>
+**bus-eta description:** empty → "Predicts how late a bus in Porto will be, from the hour and the rain. Course project, simple public version."
 
-### Inés, student looking for an internship
+### Salma, a design engineer
 
+<a href="docs/examples.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ines-bus-dark.svg">
-  <img src="assets/ines-bus-light.svg" width="100%" alt="Inés Duarte as the windows of an orange bendy bus, the accent riding on the roof">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/salma-dark.webp">
+  <img src="assets/salma-light.webp" width="100%" alt="Before and after. Salma: from a greeting and a stats card to her Arabic and Latin name, a product shot of tinta and two framed projects">
 </picture>
+</a>
 
-Her best project predicts how late a bus will be, and she loves buses. So her name is one, and the next stop is the internship.
+**Bio:** "UI Designer 🎨 | Freelancer" → "Design engineer. I design interfaces, write the frontend, and make open source tools for colour (tinta) and pattern (zellij-svg)."<br>
+**tinta description:** "color tokens" → "Turn one hex colour into an 11-step scale of CSS variables, from the command line."
 
-### Salma, design engineer
+### Seun, a backend engineer looking for a senior role
 
+<a href="docs/examples.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/salma-kashida-dark.svg">
-  <img src="assets/salma-kashida-light.svg" width="100%" alt="Salma El Idrissi in Arabic, with the joins between letters stretched wide enough to carry the Latin name">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/seun-dark.webp">
+  <img src="assets/seun-light.webp" width="100%" alt="Before and after. Seun: from a greeting and badges to his name set on the tones of its accents, a ledger next to the code it refuses, and two framed projects">
 </picture>
+</a>
 
-Arabic fills a line by stretching the join between two letters. Her Arabic name stretches until it can carry the Latin one.
+**Bio:** "Java Developer @ Kestrel Bank. Coffee lover. Always learning!" → "Backend engineer, ledgers and payments. Go and Postgres. Created ledgerline. Open to staff roles, remote."<br>
+**Pins:** dotfiles, spring-petclinic, ledgerline, pgtail → ledgerline, pgtail
 
-*Seun, Inés and Salma are made-up people, used to test the skill from the first question to the last commit. [See all nine ideas they were offered, and their finished pages](docs/examples.md).*
+## Project READMEs too
+
+<a href="docs/examples.md">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-ledgerline-dark.webp">
+  <img src="assets/project-ledgerline-light.webp" width="100%" alt="Before and after of the README of ledgerline: from three lines to a product shot, install, a working example and its limits">
+</picture>
+</a>
+
+The old install command pointed to a package that does not exist. The skill runs a project the way a stranger would before it writes about it. You can ask for this alone:
+
+> The README of my repo ... is embarrassing. Fix it.
 
 ## How it works
 
@@ -76,11 +110,6 @@ You decide at every step that matters.
 | 7 | **Rewrites** the README of one or two projects, after running the code | Approve |
 
 Steps 6 and 7 are optional. So is a contribution graph that spells your name and updates itself every day.
-
-### Profile or project READMEs? Both
-
-- **Your profile:** "Make my GitHub look good. I'm ..."
-- **One project only:** "The README of my repo ... is embarrassing. Fix it." It skips the signatures, runs the project the way a stranger would, and writes only what is true. Your code is not touched.
 
 ## Install
 
@@ -125,13 +154,13 @@ No. It uses the git login already on your computer. Without one, it gives you th
 The skill reads your public GitHub pages, and pushes what you approved. It has no tracking. The agent you run it in, and the skills CLI, have their own rules.
 
 **I have almost nothing on GitHub. Is it worth it?**<br>
-Yes, a short honest page beats an empty one. Inés had two projects and a tutorial.
+Yes, a short honest page beats an empty one. Inés, above, starts from exactly that.
 
 **Can I change a word in the drawing later?**<br>
 Yes. The drawing sources stay in a folder on your computer. Keep it, and ask your agent to edit it.
 
 **Are there stats cards or badges from other services?**<br>
-No. Every image lives in your own repo, so nothing breaks when a service goes down.
+No. Every image lives in your own repo, so nothing breaks when a service goes down. [More on how it works](docs/how-it-works.md).
 
 ## Contributing
 

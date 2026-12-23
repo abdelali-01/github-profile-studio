@@ -57,4 +57,4 @@ Three made-up people, each with the same request given to an agent with the skil
 - Two of them drew only one idea, one used a font that may not be free to publish, and none asked how a name is written in its own script. With the skill, none of that happened.
 - The skill costs more: about 50% more tokens, and more than twice the time.
 
-It was one run per person, judged by the people who made the skill, so read it as a direction and not as proof. The step that checks a test branch on the real GitHub was not part of those runs.
+It was one run per person, judged by the people who made the skill, so read it as a direction and not as proof. The pages those runs made were good but plainer than the samples in this repo, which were redesigned afterwards. The page rules in the skill were raised to match, and that change has not been measured. The step that checks a test branch on the real GitHub was not part of those runs.

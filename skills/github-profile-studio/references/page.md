@@ -16,6 +16,18 @@ With fewer projects, make it shorter. One project told well beats four thin ones
 
 **The signature's world continues down the page.** The same colours, line or object frames the project images and the link buttons. When the art stops after the first image, the rest reads like any other README.
 
+## The level to reach
+
+A strong signature over plain paragraphs still looks unfinished. Before showing the page, compare it with this:
+
+- **A headline** under the signature: what they stand for, in three to six words. "Money that always adds up."
+- **Links as small drawn buttons**, one filled with the accent colour and the others outlined, `height="36"`.
+- **The main project as one large product shot**, full width: its name and promise in type, next to its real screen. A tilt, two overlapping windows or its own colours behind it give depth.
+- **Two more projects side by side**, both images the same size, in frames from the palette.
+- **One accent colour**, one or two supporting colours, one display font. Big coloured lettering belongs to the signature alone. If a project image is mostly lettering, show the thing itself.
+
+A command line tool or a library has screens too: its terminal output, the code someone writes with it, or a page of its results, taken from a real run.
+
 ## Words
 
 - Plain and specific, in their voice. Say what the thing does before how it is made.

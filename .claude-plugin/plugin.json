@@ -1,7 +1,7 @@
 {
   "name": "github-profile-studio",
-  "version": "1.0.0",
-  "description": "Redesigns a GitHub profile around the person: questions first, three animated signatures drawn from their own work, then the page, settings and project READMEs.",
+  "version": "1.1.0",
+  "description": "Rebuilds a whole GitHub profile: designed page, product shots, animated signature, bio, pins, repo descriptions and project READMEs.",
   "author": { "name": "Abdelali", "url": "https://github.com/abdelali-01" },
   "homepage": "https://github.com/abdelali-01/github-profile-studio",
   "repository": "https://github.com/abdelali-01/github-profile-studio",

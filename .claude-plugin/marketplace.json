@@ -2,6 +2,6 @@
   "name": "github-profile-studio",
   "owner": { "name": "Abdelali" },
   "plugins": [
-    { "name": "github-profile-studio", "source": "./", "description": "Redesigns a GitHub profile around the person who owns it." }
+    { "name": "github-profile-studio", "source": "./", "description": "Rebuilds a whole GitHub profile: designed page, product shots, bio, pins, repo descriptions and project READMEs." }
   ]
 }
