@@ -20,9 +20,9 @@ With fewer projects, make it shorter. One project told well beats four thin ones
 
 A strong signature over plain paragraphs still looks unfinished. Before showing the page, compare it with this:
 
-- **A headline** under the signature: what they stand for, in three to six words. "Money that always adds up."
+- **A headline** under the signature: what they stand for, in three to six words. "Money that always adds up." Write it as a `#` heading, so it is the largest text after the signature.
 - **Links as small drawn buttons**, one filled with the accent colour and the others outlined, `height="36"`.
-- **The main project as one large product shot**, full width: its name and promise in type, next to its real screen. A tilt, two overlapping windows or its own colours behind it give depth.
+- **The main project as one large product shot**, full width: its name and promise in type, next to its real screen. A tilt, two overlapping windows or its own colours behind it give depth. Whatever overlaps the screen covers empty space, never its content.
 - **Two more projects side by side**, both images the same size, in frames from the palette.
 - **One accent colour**, one or two supporting colours, one display font. Big coloured lettering belongs to the signature alone. If a project image is mostly lettering, show the thing itself.
 
