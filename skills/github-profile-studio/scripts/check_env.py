@@ -1,5 +1,5 @@
 """Reports what this machine is missing. Installs nothing."""
-import importlib, shutil, sys
+import importlib.util, shutil, sys
 
 NEED = {"fontTools": "fonttools", "uharfbuzz": "uharfbuzz", "PIL": "pillow", "markdown_it": "markdown-it-py", "playwright": "playwright"}
 
@@ -7,9 +7,7 @@ NEED = {"fontTools": "fonttools", "uharfbuzz": "uharfbuzz", "PIL": "pillow", "ma
 def main():
     missing = []
     for mod, pkg in NEED.items():
-        try:
-            importlib.import_module(mod)
-        except ImportError:
+        if importlib.util.find_spec(mod) is None:
             missing.append(pkg)
     print("python", sys.version.split()[0], "ok" if sys.version_info >= (3, 9) else "TOO OLD, needs 3.9+")
     print("git", "ok" if shutil.which("git") else "MISSING")

@@ -2,7 +2,7 @@
 
 A visitor's next click after the profile. Do at most two in one session, after the profile is done. Each is its own branch and its own approval.
 
-1. **Clone it and run it.** Follow the current README as a stranger would. Note every command that fails, every feature that is missing, the real package name, version and licence.
+1. **Clone it, read it, run it.** Read the code and each command before you run it. Ask the person first if one installs system software, needs a key or password, sends data somewhere or deletes files. Otherwise follow the current README as a stranger would. Note every command that fails, every feature that is missing, the real package name, version and licence.
 2. **Ask** what the code cannot tell: who uses it, what is unfinished, why it exists.
 3. **Write** in this order, and skip what does not apply:
    - Name, and one line on what it does and for whom.
