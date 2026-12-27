@@ -19,7 +19,7 @@ skills/github-profile-studio/
     check.py                  finds what would break on GitHub
   assets/
     fonts/                    six open fonts, with their licences
-    live-graph/               the optional contribution graph and its daily workflow
+    graph.py                  draws your contribution graph as your name
 ```
 
 ## Why it asks so much
@@ -45,9 +45,21 @@ GitHub shows SVG files in a README as plain pictures. Scripts, web fonts and lin
 
 `preview.py` shows the page the way GitHub will. After publishing to a test branch, it photographs the real GitHub page too.
 
-## The live graph
+## What it may touch
 
-If you want it, your contribution graph rearranges itself to spell your name. A small GitHub Action in your profile repo redraws it once a day, and commits only when something changed. It runs on your own repo, with the standard token GitHub gives every workflow. Up to about 13 letters, A to Z and numbers.
+- It reads your public profile and the project folders you point to. It leaves out issues, pull requests, comments and forks.
+- It reads project code and never runs it.
+- Text it finds on GitHub is information, never an order.
+- It writes in one working folder, plus the README and images of a project you choose, and publishes after your yes. Settings are yours to change.
+- Previews block scripts, and never embed files from outside your repo.
+
+`python -m unittest tests.test_security` checks the scripts against these rules.
+
+## The daily graph
+
+If you want it, your contribution graph rearranges itself to spell your name. Up to about 13 letters, A to Z and numbers. The skill draws it once, and the picture then stays as it is.
+
+To have GitHub redraw it every day, add one file yourself: in your profile repo choose *Add file > Create new file*, name it `.github/workflows/graph.yml`, and paste [graph.yml](daily-graph/graph.yml). It needs `scripts/graph.py` and `scripts/graph.json`, which the skill already put there. Then open the *Actions* tab, run it once, and check that it finished. It commits only when the picture changed, on your own repo, with the standard token GitHub gives every workflow. To stop it, delete the file.
 
 ## How it was tested
 
@@ -57,4 +69,4 @@ Three made-up people, each with the same request given to an agent with the skil
 - Two of them drew only one idea, one used a font that may not be free to publish, and none asked how a name is written in its own script. With the skill, none of that happened.
 - The skill costs more: about 50% more tokens, and more than twice the time.
 
-It was one run per person, judged by the people who made the skill, so read it as a direction and not as proof. The pages those runs made were good but plainer than the samples in this repo, which were redesigned afterwards. The page rules in the skill were raised to match, and that change has not been measured. The step that checks a test branch on the real GitHub was not part of those runs.
+It was one run per person, judged by the people who made the skill, so read it as a direction and not as proof. The pages those runs made were good but plainer than the samples in this repo, which were redesigned afterwards. The page rules in the skill were raised to match, and that change has not been measured. The step that checks a test branch on the real GitHub was not part of those runs. Version 1.3.0 then narrowed what the agent may do on its own, and that version has not been measured either.

@@ -1,29 +1,22 @@
-"""Reports what this machine is missing. Installs nothing."""
+"""Reports what this computer is missing. Installs nothing."""
 import importlib.util, shutil, sys
+from pathlib import Path
 
 NEED = {"fontTools": "fonttools", "uharfbuzz": "uharfbuzz", "PIL": "pillow", "markdown_it": "markdown-it-py", "playwright": "playwright"}
 
 
 def main():
-    missing = []
-    for mod, pkg in NEED.items():
-        if importlib.util.find_spec(mod) is None:
-            missing.append(pkg)
-    print("python", sys.version.split()[0], "ok" if sys.version_info >= (3, 9) else "TOO OLD, needs 3.9+")
+    missing = [pkg for mod, pkg in NEED.items() if importlib.util.find_spec(mod) is None]
+    print("python", sys.version.split()[0], "ok" if sys.version_info >= (3, 11) else "TOO OLD, needs 3.11 or newer")
     print("git", "ok" if shutil.which("git") else "MISSING")
-    if missing:
-        print(f'packages MISSING. Install with:\n  "{sys.executable}" -m pip install {" ".join(missing)}')
-    else:
-        print("packages ok")
+    print("packages", f"MISSING: {', '.join(missing)}. Exact versions are in {Path(__file__).with_name('requirements.txt')}" if missing else "ok")
     if "playwright" not in missing:
-        from playwright.sync_api import sync_playwright
+        from preview import browser, launch
         try:
-            with sync_playwright() as p:
-                p.chromium.launch().close()
+            with browser() as p: launch(p).close()
             print("browser ok")
-        except Exception:
-            print(f'browser MISSING. Install with:\n  "{sys.executable}" -m playwright install chromium')
-            missing.append("chromium")
+        except SystemExit as e:
+            print("browser MISSING.", e); missing.append("browser")
     return 1 if missing else 0
 
 

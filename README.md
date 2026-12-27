@@ -23,8 +23,8 @@ npx skills add abdelali-01/github-profile-studio
 | **Bio and links** | "Always learning!" | What you do, for whom, and what you are looking for |
 | **Pinned repos** | Forks and dotfiles | Your best work, in the right order |
 | **Repo descriptions and topics** | Empty | One clear line, and topics people search for |
-| **Project READMEs** | "final project" | What it is, how to run it, tested by running it |
-| **Contribution graph** | Green squares | Spells your name and updates every day, if you want it |
+| **Project READMEs** | "final project" | What it is and how to run it, with commands you tried |
+| **Contribution graph** | Green squares | Spells your name, if you want it |
 
 You choose which of these you want.
 
@@ -91,7 +91,7 @@ This one is live: **[see it on GitHub](https://github.com/abdelali-01)**. It was
 </picture>
 </a>
 
-The old install command pointed to a package that does not exist. The skill runs a project the way a stranger would before it writes about it. You can ask for this alone:
+The old install command pointed to a package that does not exist. The skill compares the README with the code, then gives you a short list of commands to try before it writes. You can ask for this alone:
 
 > The README of my repo ... is embarrassing. Fix it.
 
@@ -106,10 +106,10 @@ You decide at every step that matters.
 | 3 | **Draws** three animated signatures from three different sides of you | Pick one, ask for new ones, or say "I like them all" |
 | 4 | **Builds** the whole page and shows it in dark, light and on a phone | Approve |
 | 5 | **Publishes** from your private commit address, through a test branch when the repo already exists | |
-| 6 | **Prepares** your bio, links, pins, repo descriptions and topics as a before and after table | Approve |
-| 7 | **Rewrites** the README of one or two projects, after running the code | Approve |
+| 6 | **Prepares** your bio, links, pins, repo descriptions and topics as a before and after table | Paste what you like |
+| 7 | **Rewrites** the README of one or two projects, from the code and the commands you tried | Try the commands, approve |
 
-Steps 6 and 7 are optional. So is a contribution graph that spells your name and updates itself every day.
+Steps 6 and 7 are optional. So is a contribution graph that spells your name. [GitHub can redraw it every day](docs/how-it-works.md#the-daily-graph).
 
 ## Install
 
@@ -138,20 +138,23 @@ Copy the folder [`skills/github-profile-studio`](skills/github-profile-studio) i
 
 ### What it needs
 
-Python 3.10 or newer, and git. On the first run it checks for five Python packages and a browser for previews, tells you what each is for, and asks before installing anything.
+Python 3.11 or newer, git, and Chrome or Edge for the previews. On the first run it checks for five Python packages, tells you what each is for, and asks before installing them in a folder of their own.
 
 It was built and tested with Claude Code. It is plain Markdown and Python, so other agents that read skills can run it too, but I have not tested them.
 
 ## Questions
 
 **Will it publish something without asking me?**<br>
-It is told to stop and wait for your yes at every step above, separately for the page, the settings and each project. Your agent's own permission prompts still apply.
+It is told to stop and wait for your yes before it publishes, separately for the page and each project. Your profile settings are yours to change: it only writes the table. Your agent's own permission prompts still apply.
 
 **Does it need my password or a token?**<br>
 No. It uses the git login already on your computer. Without one, it gives you the files to upload yourself.
 
+**Does it run my code?**<br>
+No. It reads it. When a project has to be run, you run it and paste what you saw.
+
 **What leaves my computer?**<br>
-The skill reads your public GitHub pages, and pushes what you approved. It has no tracking. The agent you run it in, and the skills CLI, have their own rules.
+The skill reads your public GitHub pages, and pushes what you approved. Its audit asks github.com and api.github.com, and never opens the links it finds. It has no tracking. The agent you run it in, and the skills CLI, have their own rules.
 
 **I have almost nothing on GitHub. Is it worth it?**<br>
 Yes, a short honest page beats an empty one. Inés, above, starts from exactly that.

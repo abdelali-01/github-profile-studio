@@ -38,6 +38,8 @@ def letters():
 
 
 def fetch(user):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,38}", user):
+        sys.exit("graph.json: user must be a GitHub username.")
     req = urllib.request.Request(f"https://github.com/users/{user}/contributions", headers={"User-Agent": "profile-graph"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8")

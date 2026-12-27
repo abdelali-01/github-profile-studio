@@ -37,8 +37,8 @@ Skip whatever the audit already settled. Ask about the rest.
 - Colours, fonts, a site or object they love. Things outside work count too: one good detail there can become the signature.
 - What would make them cringe?
 
-**Scope:** offer these and let them choose: bio and sidebar links, pins, repo descriptions, READMEs of one or two main projects, a contribution graph that spells their name and updates daily. Offer the graph only when the audit does not advise against it.
+**Scope:** offer these and let them choose: bio and sidebar links, pins, repo descriptions, READMEs of one or two main projects, a contribution graph drawn to spell their name. Offer the graph only when the audit does not advise against it.
 
 ## The sheet
 
-Write `work/facts.md` with a line per fact and where it came from: `audit`, `code`, `site` or `they said`. Add a **Do not say** list: NDA names, numbers nobody measured, features that are not finished.
+Write `work/facts.md` with a line per fact and where it came from: `audit`, `code` or `they said`. Add a **Do not say** list: NDA names, numbers nobody measured, features that are not finished.

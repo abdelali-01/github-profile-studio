@@ -25,8 +25,9 @@ def main():
     refs = re.findall(r'\b(?:src|srcset|href)="([^"]+)"', md) + re.findall(r"\]\(([^)\s]+)", md)
     for r in refs:
         if re.match(r"[a-z][a-z+.-]*:|#|//", r): continue
-        t = d / re.split(r"[?#]", r)[0].lstrip("/")
-        if t.exists(): used.add(t.resolve())
+        t = (d / re.split(r"[?#]", r)[0].lstrip("/")).resolve()
+        if not t.is_relative_to(d.resolve()): bad.append(f"path leaves the repo: {r}")
+        elif t.exists(): used.add(t)
         else: bad.append(f"path does not exist: {r}")
     for x in WIDGETS:
         if x in md: bad.append(f"third-party widget {x}: it can go blank and looks like everyone else's")

@@ -11,6 +11,7 @@ to judge movement. live waits (--wait) and catches loops wherever they are. idea
 import argparse, base64, json, re, sys
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 sys.stdout.reconfigure(encoding="utf-8")
 CSS = """body{margin:0;font:16px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:#fff;color:#1f2328}
@@ -20,6 +21,10 @@ table{border-collapse:collapse;display:block;width:max-content;max-width:100%;ov
 code,pre{font:85%/1.45 ui-monospace,Consolas,monospace;background:#818b981f;border-radius:6px}code{padding:.2em .4em}pre{padding:16px;overflow:auto}pre code{padding:0;background:none;font-size:100%}
 blockquote{margin:0 0 16px;padding:0 1em;border-left:.25em solid #d1d9e0;color:#59636e}hr{height:.25em;border:0;background:#d1d9e0}
 @media(prefers-color-scheme:dark){body{background:#0d1117;color:#f0f6fc}a{color:#4493f8}h1,h2{border-color:#3d444db3}td,th{border-color:#3d444d}blockquote{border-color:#3d444d;color:#9198a1}hr{background:#3d444d}}"""
+# Pages made here show pictures and styles only. Scripts, frames and forms never run, like on GitHub.
+CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; style-src \'unsafe-inline\'">'
+STRIPPED = re.compile(r"<(?=/?(?:script|style|meta|link|base|iframe|object|embed|form|svg|title|textarea|xmp|noembed|noframes|plaintext)\b)", re.I)
+TYPES = ("svg", "png", "jpg", "jpeg", "gif", "webp")
 data = lambda f: {"svg": "data:image/svg+xml", "png": "data:image/png", "jpg": "data:image/jpeg", "jpeg": "data:image/jpeg", "gif": "data:image/gif", "webp": "data:image/webp"}[f.suffix[1:].lower()] + ";base64," + base64.b64encode(f.read_bytes()).decode()
 uri = lambda f: Path(f).resolve().as_uri()
 
@@ -29,9 +34,17 @@ def browser():
     return sync_playwright()
 
 
+def launch(p):
+    """Opens a browser that is already on this computer: Playwright's own, Chrome or Edge."""
+    for how in ({}, {"channel": "chrome"}, {"channel": "msedge"}):
+        try: return p.chromium.launch(**how)
+        except Exception: pass
+    sys.exit("No browser for previews. Install Chrome or Edge, then run again.")
+
+
 def shoot(url, out, views, wait, target=None):
     with browser() as p:
-        b, pages = p.chromium.launch(), []
+        b, pages = launch(p), []
         for name, w, scheme in views:
             g = b.new_page(viewport={"width": w, "height": 900}, color_scheme=scheme); g.goto(url, timeout=45000); pages.append((name, w, g))
         pages[-1][2].wait_for_timeout(wait)
@@ -60,7 +73,7 @@ def stills(a, views):
 def board(a):
     d = Path(a.path); ideas = json.loads((d / "ideas.json").read_text("utf-8")) if (d / "ideas.json").exists() else [
         dict(file=f.name[:-9], title=f.name[:-9], why="") for f in sorted(d.glob("*-dark.svg"))]
-    h = ['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Signature ideas</title><style>'
+    h = [f'<!doctype html><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width"><title>Signature ideas</title><style>'
          'body{margin:0;padding:32px 24px;font:16px/1.5 system-ui,sans-serif;background:#eef0f3;color:#1f2328}section{max-width:1160px;margin:0 auto 64px}h2{margin:0;font-size:26px}p{margin:4px 0 16px;max-width:65ch}'
          '.d{background:#0d1117}.l{background:#fff}.f{padding:24px;border-radius:12px;box-sizing:border-box}.f img{display:block;width:100%}.m{max-width:894px}.r{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;margin-top:14px;align-items:start}'
          '@media(max-width:800px){.r{grid-template-columns:1fr}}</style>']
@@ -75,11 +88,13 @@ def page(a):
     from markdown_it import MarkdownIt
     d = Path(a.path); f = next(x for x in d.iterdir() if x.name.lower() == "readme.md")
     html = MarkdownIt("commonmark").enable(["table", "strikethrough"]).render(f.read_text("utf-8"))
+    html = STRIPPED.sub("&lt;", html)
     def inline(m):
-        t = d / re.split(r"[?#]", m[3])[0]
-        return f'{m[1]}={m[2]}{data(t)}{m[2]}' if t.is_file() else m[0]
+        t = (d / re.split(r"[?#]", m[3])[0]).resolve()
+        ok = t.is_relative_to(d.resolve()) and t.is_file() and t.suffix[1:].lower() in TYPES
+        return f'{m[1]}={m[2]}{data(t)}{m[2]}' if ok else m[0]
     html = re.sub(r'\b(src|srcset)=(["\'])(?!https?:|data:)([^"\']+)\2', inline, html)
-    Path(a.out).write_text(f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Preview</title><style>{CSS}</style><article>{html}</article>', "utf-8")
+    Path(a.out).write_text(f'<!doctype html><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width"><title>Preview</title><style>{CSS}</style><article>{html}</article>', "utf-8")
     stills(a, [("dark", 894, "dark"), ("light", 894, "light"), ("phone", 390, "dark")])
 
 
@@ -89,9 +104,9 @@ def frames(a):
     s = Path(a.path).read_text("utf-8"); vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', s)[1].split()]
     w, h = 480, max(1, round(480 * vb[3] / vb[2]))
     with browser() as p:
-        b = p.chromium.launch(); bg = "#ffffff" if "light" in Path(a.path).stem else "#0d1117"
+        b = launch(p); bg = "#ffffff" if "light" in Path(a.path).stem else "#0d1117"
         def tab(motion):
-            g = b.new_page(viewport={"width": w, "height": h}, reduced_motion=motion); g.set_content(f'<style>body{{margin:0;background:{bg}}}svg{{width:100%;height:auto;display:block}}</style>{s}'); return g
+            g = b.new_page(viewport={"width": w, "height": h}, reduced_motion=motion); g.set_content(f'{CSP}<style>body{{margin:0;background:{bg}}}svg{{width:100%;height:auto;display:block}}</style>{s}'); return g
         g = tab("no-preference")
         info = g.evaluate("""()=>{const A=document.getAnimations().map(a=>a.effect.getComputedTiming());const inf=A.filter(t=>t.iterations===Infinity);
           return {n:A.length,loop:Math.max(0,...inf.map(t=>t.duration)),lead:Math.max(0,...A.map(t=>t.iterations===Infinity?t.delay:t.endTime)),smil:document.querySelectorAll('animate,animateTransform,animateMotion,set').length}}""")
@@ -109,12 +124,18 @@ def frames(a):
 
 
 def live(a):
+    u = urlsplit(a.path)
+    if u.scheme != "https" or u.netloc != "github.com": sys.exit("live only opens pages that start with https://github.com/")
     Path(a.out).mkdir(parents=True, exist_ok=True)
     shoot(a.path, str(Path(a.out, "live")), [("dark", 1360, "dark"), ("light", 1360, "light"), ("phone", 390, "dark")], a.wait, "article.markdown-body")
 
 
-if __name__ == "__main__":
+def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("mode", choices=["board", "page", "frames", "live"]); p.add_argument("path"); p.add_argument("--out", required=True)
     p.add_argument("--wait", type=int, default=6000, help="ms before the live screenshot"); p.add_argument("--count", type=int, default=14, help="frames")
     a = p.parse_args(); {"board": board, "page": page, "frames": frames, "live": live}[a.mode](a)
+
+
+if __name__ == "__main__":
+    main()

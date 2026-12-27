@@ -10,7 +10,7 @@ Two screens on a computer. Each part earns its place for the visitor chosen in t
 4. **One to three other projects**, each with an image, one line and what they did. Label client, team and course work.
 5. **Tools**, one line of plain text. Only what they would accept questions about.
 6. **Links**, once. Links near the top instead if contact is the goal.
-7. A closing image, if something deserves it: the live graph, or a second idea they liked.
+7. A closing image, if something deserves it: the contribution graph, or a second idea they liked.
 
 With fewer projects, make it shorter. One project told well beats four thin ones, and an honest small page beats a padded one.
 
@@ -26,7 +26,7 @@ A strong signature over plain paragraphs still looks unfinished. Before showing 
 - **Two more projects side by side**, both images the same size, in frames from the palette.
 - **One accent colour**, one or two supporting colours, one display font. Big coloured lettering belongs to the signature alone. If a project image is mostly lettering, show the thing itself.
 
-A command line tool or a library has screens too: its terminal output, the code someone writes with it, or a page of its results, taken from a real run.
+A command line tool or a library has screens too: its terminal output, the code someone writes with it, or a page of its results. Ask the person to run it and give you the output.
 
 ## Words
 
@@ -57,13 +57,13 @@ A command line tool or a library has screens too: its terminal output, the code 
 ## Pictures of projects
 
 - `image()` in svgkit puts a screenshot inside an SVG, so it can have the signature's frame. Resize to about twice the shown size, quality around 82.
-- Take screenshots of public pages or demo data. Look at every one for names, emails, balances and notifications before using it.
+- Ask the person for screenshots of their own product, on public pages or demo data. Look at every one for names, emails, balances and notifications before using it.
 - No screen to show? Draw what the tool does with its real input and output. If you have neither, give the project one good line of text and no picture.
 - When one image stacks two examples, leave clearly more space between them than inside each one, or they read as one.
 
-## Live contribution graph (optional)
+## Contribution graph (optional)
 
-Copy `assets/live-graph/graph.py` to `repo/scripts/`, and `graph.yml` to `repo/.github/workflows/`. Write `repo/scripts/graph.json`:
+Copy `assets/graph.py` to `repo/scripts/` and write `repo/scripts/graph.json`:
 
 ```json
 {"user": "login", "word": "NAME",
@@ -71,4 +71,6 @@ Copy `assets/live-graph/graph.py` to `repo/scripts/`, and `graph.yml` to `repo/.
  "light": {"empty": "#ECEEF1", "word": "#...", "levels": ["#...", "#...", "#...", "#..."]}}
 ```
 
-`word` takes A-Z, 0-9, space and `- _ .`, up to about 13 letters. Write accented names without accents, and tell them. Run `python repo/scripts/graph.py` once so the first images exist. It adds one bot commit on days the graph changes.
+`word` takes A-Z, 0-9, space and `- _ .`, up to about 13 letters. Write accented names without accents, and tell them. `python repo/scripts/graph.py` draws both images from the public calendar.
+
+The picture shows the day it was drawn. Say so, and tell the person that the documentation of this skill, under "The daily graph", explains how they can have GitHub redraw it every day. That is their choice and their step.

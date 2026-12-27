@@ -29,7 +29,7 @@ These fail the swap test for nearly everybody: terminal windows with typed text,
 - **No box, or a deliberate one.** Drawn straight onto GitHub's page (`#0D1117` dark, `#FFFFFF` light) a signature feels native. A full background colour works when it is part of the idea. A thin rounded card around everything does not.
 - **Two themes, designed twice.** Change the values, not only the text colour. Look at both.
 - **Three or four colours**, from the person or their work. If you catch yourself choosing purple on black for no reason, go back to the facts sheet.
-- **Real things stay real.** If a number, date or output appears in the art, get it by running their code. If a map or pattern is invented, tell the person.
+- **Real things stay real.** If a number, date or output appears in the art, ask the person for it from a real run. If a map or pattern is invented, tell the person.
 
 ## Fonts
 
@@ -44,7 +44,7 @@ These fail the swap test for nearly everybody: terminal windows with typed text,
 | Unbounded | round, very wide, Cyrillic | wght 200-900 |
 | Alexandria | Arabic and Latin that match | wght 100-900 |
 
-For any other font or script, use one from Google Fonts (`Font("path/to/file.ttf")`) and keep its licence with the sources. System fonts such as Segoe UI, Bahnschrift, Helvetica or SF are licensed to the computer, so leave them out. svgkit stops when a font cannot draw a letter, which beats an empty box on someone's profile.
+For any other font or script, ask the person for the file of an open licence font (`Font("path/to/file.ttf")`), Google Fonts has many, and keep its licence with the sources. System fonts such as Segoe UI, Bahnschrift, Helvetica or SF are licensed to the computer, so leave them out. svgkit stops when a font cannot draw a letter, which beats an empty box on someone's profile.
 
 Or draw the letters yourself from the idea: stitches, wires, folds, pixels. That is often the strongest option.
 
